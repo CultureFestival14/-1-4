@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<style>
+  body { font-family: sans-serif; padding: 24px; }
+  label { display: block; margin-top: 16px; font-size: 14px; }
+  input, select { width: 100%; padding: 10px; margin-top: 4px; font-size: 16px; box-sizing: border-box; }
+  button { margin-top: 24px; width: 100%; padding: 12px; font-size: 16px; }
+</style>
+</head>
+<body>
+  <h2>文化祭 チケット申込</h2>
+  <form id="applyForm">
+    <label>お名前
+      <input type="text" id="name" required>
+    </label>
+    <label>希望時間帯
+      <select id="timeSlot" required>
+        <option value="10:00-11:00">10:00-11:00</option>
+        <option value="11:00-12:00">11:00-12:00</option>
+        <option value="13:00-14:00">13:00-14:00</option>
+      </select>
+    </label>
+    <button type="submit">申し込む</button>
+  </form>
+
+<script>
+  liff.init({ liffId: '2010906821-hOzc2gPc' }).then(function () {
+    document.getElementById('applyForm').addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      const name = document.getElementById('name').value;
+      const timeSlot = document.getElementById('timeSlot').value;
+      const text = '整理券申込:' + name + ',' + timeSlot;
+
+      liff.sendMessages([{ type: 'text', text: text }])
+        .then(function () {
+          alert('送信に成功しました。この画面を閉じます。');
+          liff.closeWindow();
+        })
+        .catch(function (err) {
+          alert('送信に失敗しました: ' + err);
+        });
+    });
+  }).catch(function (err) {
+    alert('LIFFの初期化に失敗しました: ' + err);
+  });
+</script>
+</body>
+</html>
